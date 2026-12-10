@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235842-4A5B-PurelyNonUnitalEternalNonMarkovianity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is purely non-unital eternal non-Markovianity impossible in every finite dimension? More precisely, is the following conjecture true?\n\nFor every integer $d\\ge 2$, take a real-time family $\\Phi_t$ of complex-linear maps on $M_d(\\mathbb C)$ that are completely positive and trace preserving for $t\\ge 0$, with $\\Phi_0(X)=X$ for every $X$. Suppose $\\Phi_t(I_d)\\ne I_d$ at every $t>0$. Define the translation-free part by\n$$\nU_t(X)=\\Phi_t(X)-\\frac{\\operatorname{Tr}(X)}{d}\\bigl(\\Phi_t(I_d)-I_d\\bigr).\n$$\nAssume that for every $0\\le s\\le t$ there is a completely positive trace-preserving complex-linear map $V_{t,s}$ on $M_d(\\mathbb C)$ with $U_t=V_{t,s}\\circ U_s$. Then it is impossible that, at every $t>0$, there exists a time-local generator $L_t$ satisfying\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$\nand failing conditional complete positivity.",
+          "title": "The Utagi–Banerjee–Srikanth conjecture on purely non-unital eternal non-Markovianity",
+          "value": "This asks whether the translation of a finite-dimensional quantum evolution alone can make the dynamics fail the generator test for complete-positive divisibility at every positive time."
+        },
+        "zh": {
+          "statement": "在每个有限维数中，纯非幺永恒非马尔可夫性是否都不可能出现？确切地说，下列猜想是否成立？\n\n对任意整数 $d\\ge 2$，考虑 $M_d(\\mathbb C)$ 上一族以实数为时间参数的复线性映射 $\\Phi_t$，满足在 $t\\ge 0$ 时完全正且保迹，并且对每个 $X$ 都有 $\\Phi_0(X)=X$。设每个 $t>0$ 都满足 $\\Phi_t(I_d)\\ne I_d$。定义去掉平移的部分\n$$\nU_t(X)=\\Phi_t(X)-\\frac{\\operatorname{Tr}(X)}{d}\\bigl(\\Phi_t(I_d)-I_d\\bigr).\n$$\n假设对任意 $0\\le s\\le t$，都存在 $M_d(\\mathbb C)$ 上完全正且保迹的复线性映射 $V_{t,s}$，使得 $U_t=V_{t,s}\\circ U_s$。那么，不可能在每个 $t>0$ 都存在不满足条件完全正性且满足\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$\n的时间局域生成元 $L_t$。",
+          "title": "Utagi–Banerjee–Srikanth 的纯非幺永恒非马尔可夫性猜想",
+          "value": "本题问有限维量子演化的平移项能否单独导致生成元在每个正时间都无法通过完全正可分性检验。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shrikant Utagi",
+          "Subhashish Banerjee",
+          "R. Srikanth"
+        ],
+        "locator": "arXiv:2203.10625v2, Section I, equations 9 through 11 and Definition 1 with the ensuing question, pages 3–4. Sections IV and V, conjecture, page 11.",
+        "path": "README.md",
+        "prior_credit": "Utagi, Banerjee and Srikanth posed the question and the finite-dimensional impossibility conjecture. Trureturing issue 16599 records the qubit conventions used here, and the pinned Trureturing Blueprint records the rotating replacement-state refutation.",
+        "revision": "634b1df09072defc29c867bb6e27eac5efda1014",
+        "sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393"
+      },
+      "state": "preparing",
+      "target_digest": "a00b1ae8c17b2f58c038878e6aee1de6479dd6c8e01484b7646040216f818e3c"
+    }
+  }
 }
