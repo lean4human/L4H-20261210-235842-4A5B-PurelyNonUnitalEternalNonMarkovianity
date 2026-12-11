@@ -24,6 +24,30 @@
           "value": "本题问有限维量子演化的平移项能否单独导致生成元在每个正时间都无法通过完全正可分性检验。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is the identity initial time. Strict non-unitality and generator failure are tested only after zero. The ordered time pairs include a zero start and equal times. Dimension one admits only the identity complex-linear trace-preserving endomorphism.",
+        "correspondence": {
+          "conclusion": "The conjecture denies that an admissible evolution can have a time-local generator failing conditional complete positivity at each strictly positive time. The outer negation applies to the entire positive-time criterion.",
+          "correspondence": "The trace split deletes the translation on trace-one inputs and preserves the traceless action. The entrywise equation applies the generator after the evolution. The conditional Choi form tests that generator on vectors orthogonal to the identity. In dimension two the pinned claim uses these same conditions, with Choi’s theorem connecting the two complete-positivity predicates.",
+          "definitions": "Equation 9 separates the maximally mixed direction from traceless coordinates. Equations 10 and 11 describe the action and composition. The target deletes the associated translation using the trace divided by dimension and tests conditional positivity on the subspace orthogonal to the vectorized identity.",
+          "hypotheses": "In each dimension at least two, a real-time family of complex-linear maps is completely positive and trace preserving at nonnegative times, starts at the identity, is non-unital at every positive time, and has a completely positive trace-preserving intermediate map for its translation-free part at each ordered nonnegative pair.",
+          "reviewer": "site-review-OhIXkAxPAjiEjSt3QNbkBqyBDCppzf6BYF-z7uvwj84",
+          "scope": "The target formalizes the complete-positivity and all-positive-times reading of the original translation-based question. Issue 16599 and the pinned Blueprint specify the qubit conventions. The positivity-divisibility criterion and uniform asymptotic negativity are separate formulations.",
+          "source_statement": "In arXiv 2203.10625 version 2, Definition 1 and the question immediately following on page 4 single out the Bloch translation. The conjecture at the ends of Sections IV and V on page 11 states the finite-dimensional impossibility direction."
+        },
+        "dependencies": "The frozen proposition uses Mathlib and defines the channel and generator predicates directly. The separate refutation uses the fixed Trureturing declaration and the finite-dimensional Choi equivalence.",
+        "domains": "The dimension is a natural number at least two. Time and derivatives are real, the maps are complex-linear on square matrices, and each conditional Choi vector has a complex coordinate for every pair of matrix indices.",
+        "evidence": {
+          "audit_sha256": "540e109879731d3a943683ea4e23b55a72989f530f6b8dcaf60f12ec28ad8cb8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "661eab36abbcc69a4704a1e00c4c76dd151a924348a92f6752f0498206641197"
+        },
+        "nonvacuity": "The fixed Blueprint gives a rotating qubit replacement-state evolution with all the admissibility properties and a negative conditional Choi direction at every positive time. The hypotheses are simultaneously realizable.",
+        "preparer": "site-publication-634b1df09072defc29c867bb6e27eac5efda1014",
+        "reviewer": "site-review-OhIXkAxPAjiEjSt3QNbkBqyBDCppzf6BYF-z7uvwj84",
+        "source_sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393",
+        "target_digest": "a00b1ae8c17b2f58c038878e6aee1de6479dd6c8e01484b7646040216f818e3c"
+      },
       "source": {
         "authors": [
           "Shrikant Utagi",
@@ -36,7 +60,7 @@
         "revision": "634b1df09072defc29c867bb6e27eac5efda1014",
         "sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a00b1ae8c17b2f58c038878e6aee1de6479dd6c8e01484b7646040216f818e3c"
     }
   }
