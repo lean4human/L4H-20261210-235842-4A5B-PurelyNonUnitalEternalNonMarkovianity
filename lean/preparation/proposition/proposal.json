@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, take a real-time family $\\Phi_t$ of complex-linear maps on $M_d(\\mathbb C)$ that are completely positive and trace preserving for $t\\ge 0$, with $\\Phi_0(X)=X$ for every $X$.",
+      "id": "finite-dimensional-domain",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d → ∀ Phi : ℝ → MatMap d,\n    (∀ t : ℝ, 0 ≤ t → isCPTP d (Phi t)) → (∀ X : Mat d, Phi 0 X = X) →\n    purelyNonunital d Phi → ¬ eternallyNonMarkovian d Phi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex-linear map $A$, use the output-first Choi matrix with entries $J(A)_{(i,a),(j,b)}=[A(E_{ab})]_{ij}$, where $E_{ab}$ is a matrix unit. Complete positivity means that $J(A)$ is positive semidefinite, and trace preservation is tested on all matrices.",
+      "id": "complete-positivity-and-trace-preservation",
+      "lean_fragment": "let choi (d : ℕ) (A : MatMap d) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n    fun (i, a) (j, b) => A (Matrix.single a b 1) i j\n  let isCPTP (d : ℕ) (A : MatMap d) : Prop :=\n    (choi d A).PosSemidef ∧ ∀ X : Mat d, (A X).trace = X.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\Phi_0(X)=X$ for every $X$.",
+      "id": "initial-identity",
+      "lean_fragment": "(∀ X : Mat d, Phi 0 X = X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the translation-free part by\n$$\nU_t(X)=\\Phi_t(X)-\\frac{\\operatorname{Tr}(X)}{d}\\bigl(\\Phi_t(I_d)-I_d\\bigr).\n$$",
+      "id": "translation-free-part",
+      "lean_fragment": "let unitalPart (d : ℕ) (Phi : ℝ → MatMap d) (t : ℝ) (X : Mat d) : Mat d :=\n    Phi t X - (X.trace / (d : ℂ)) • (Phi t 1 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $\\Phi_t(I_d)\\ne I_d$ at every $t>0$.",
+      "id": "positive-time-non-unitality",
+      "lean_fragment": "(∀ t : ℝ, 0 < t → Phi t 1 ≠ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for every $0\\le s\\le t$ there is a completely positive trace-preserving complex-linear map $V_{t,s}$ on $M_d(\\mathbb C)$ with $U_t=V_{t,s}\\circ U_s$.",
+      "id": "translation-free-divisibility",
+      "lean_fragment": "∀ s t : ℝ, 0 ≤ s → s ≤ t → ∃ V : MatMap d, isCPTP d V ∧\n      ∀ X : Mat d, V (unitalPart d Phi s X) = unitalPart d Phi t X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L_t$ satisfying\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$",
+      "id": "time-local-generator",
+      "lean_fragment": "let isGeneratorAt (d : ℕ) (Phi : ℝ → MatMap d) (t : ℝ) (L : MatMap d) : Prop :=\n    ∀ (X : Mat d) (i j : Fin d), HasDerivAt (fun u : ℝ => Phi u X i j) (L (Phi t X) i j) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional complete positivity of $L$ means that $\\operatorname{Re}(v^*J(L)v)\\ge 0$ for every $v\\in\\mathbb C^{d^2}$ with $\\sum_{i=1}^d v_{(i,i)}=0$.",
+      "id": "conditional-complete-positivity",
+      "lean_fragment": "let condCP (d : ℕ) (L : MatMap d) : Prop :=\n    ∀ v : Fin d × Fin d → ℂ, Finset.univ.sum (fun i : Fin d => v (i, i)) = 0 →\n      0 ≤ (dotProduct (star v) (Matrix.mulVec (choi d L) v)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then it is impossible that, at every $t>0$, there exists a time-local generator $L_t$ satisfying\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$\nand failing conditional complete positivity.",
+      "id": "eternal-impossibility",
+      "lean_fragment": "let eternallyNonMarkovian (d : ℕ) (Phi : ℝ → MatMap d) : Prop :=\n    ∀ t : ℝ, 0 < t → ∃ L : MatMap d, isGeneratorAt d Phi t L ∧ ¬ condCP d L\n  ∀ d : ℕ, 2 ≤ d → ∀ Phi : ℝ → MatMap d,\n    (∀ t : ℝ, 0 ≤ t → isCPTP d (Phi t)) → (∀ X : Mat d, Phi 0 X = X) →\n    purelyNonunital d Phi → ¬ eternallyNonMarkovian d Phi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-634b1df09072defc29c867bb6e27eac5efda1014",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the time quantifiers explicit. For every ordered pair of nonnegative times, the translation-free evolution must admit a completely positive trace-preserving intermediate map. The conjecture excludes an evolution whose generator has a negative conditional Choi direction at every positive time.",
+      "credit": "Shrikant Utagi, Subhashish Banerjee and R. Srikanth posed the question after Definition 1 and stated the finite-dimensional impossibility conjecture at the ends of Sections IV and V. Trureturing records the qubit conventions in issue 16599 and the rotating replacement-state refutation in its fixed Blueprint.",
+      "motivation": "Finite-dimensional quantum evolution can move the maximally mixed state as well as act on traceless directions. The conjecture asks whether the translation alone can cause failure of the generator test for complete-positive divisibility at every positive time.",
+      "statement": "Is purely non-unital eternal non-Markovianity impossible in every finite dimension? More precisely, is the following conjecture true?\n\nFor every integer $d\\ge 2$, take a real-time family $\\Phi_t$ of complex-linear maps on $M_d(\\mathbb C)$ that are completely positive and trace preserving for $t\\ge 0$, with $\\Phi_0(X)=X$ for every $X$. Suppose $\\Phi_t(I_d)\\ne I_d$ at every $t>0$. Define the translation-free part by\n$$\nU_t(X)=\\Phi_t(X)-\\frac{\\operatorname{Tr}(X)}{d}\\bigl(\\Phi_t(I_d)-I_d\\bigr).\n$$\nAssume that for every $0\\le s\\le t$ there is a completely positive trace-preserving complex-linear map $V_{t,s}$ on $M_d(\\mathbb C)$ with $U_t=V_{t,s}\\circ U_s$. Then it is impossible that, at every $t>0$, there exists a time-local generator $L_t$ satisfying\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$\nand failing conditional complete positivity.",
+      "title": "The Utagi–Banerjee–Srikanth conjecture on purely non-unital eternal non-Markovianity"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了时间量词。对任意一对有序的非负时刻，去平移演化都须有完全正且保迹的中间映射。猜想排除在每个正时刻生成元都有条件 Choi 负方向的演化族。",
+      "credit": "Shrikant Utagi、Subhashish Banerjee 和 R. Srikanth 在定义一之后提出原问题，并在第四、第五节末尾提出有限维不可能性猜想。Trureturing 的第一六五九九号议题明确了量子比特约定，固定版 Blueprint 登记了旋转替换态反例。",
+      "motivation": "有限维量子演化既作用于无迹方向，也可能移动最大混合态。猜想询问单凭平移项，能否使演化在每个正时刻都无法通过完全正可分性的生成元检验。",
+      "statement": "在每个有限维数中，纯非幺永恒非马尔可夫性是否都不可能出现？确切地说，下列猜想是否成立？\n\n对任意整数 $d\\ge 2$，考虑 $M_d(\\mathbb C)$ 上一族以实数为时间参数的复线性映射 $\\Phi_t$，满足在 $t\\ge 0$ 时完全正且保迹，并且对每个 $X$ 都有 $\\Phi_0(X)=X$。设每个 $t>0$ 都满足 $\\Phi_t(I_d)\\ne I_d$。定义去掉平移的部分\n$$\nU_t(X)=\\Phi_t(X)-\\frac{\\operatorname{Tr}(X)}{d}\\bigl(\\Phi_t(I_d)-I_d\\bigr).\n$$\n假设对任意 $0\\le s\\le t$，都存在 $M_d(\\mathbb C)$ 上完全正且保迹的复线性映射 $V_{t,s}$，使得 $U_t=V_{t,s}\\circ U_s$。那么，不可能在每个 $t>0$ 都存在不满足条件完全正性且满足\n$$\n\\left.\\frac{\\mathrm d}{\\mathrm du}\\Phi_u(X)\\right|_{u=t}=L_t(\\Phi_t(X))\n\\qquad (X\\in M_d(\\mathbb C))\n$$\n的时间局域生成元 $L_t$。",
+      "title": "Utagi–Banerjee–Srikanth 的纯非幺永恒非马尔可夫性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235842-4A5B-PurelyNonUnitalEternalNonMarkovianity",
+  "review_scope": {
+    "boundary_cases": "Zero is the identity initial time. Strict non-unitality and generator failure are tested only after zero. The ordered time pairs include a zero start and equal times. Dimension one admits only the identity complex-linear trace-preserving endomorphism.",
+    "correspondence": {
+      "conclusion": "The conjecture denies that an admissible evolution can have a time-local generator failing conditional complete positivity at each strictly positive time. The outer negation applies to the entire positive-time criterion.",
+      "correspondence": "The trace split deletes the translation on trace-one inputs and preserves the traceless action. The entrywise equation applies the generator after the evolution. The conditional Choi form tests that generator on vectors orthogonal to the identity. In dimension two the pinned claim uses these same conditions, with Choi’s theorem connecting the two complete-positivity predicates.",
+      "definitions": "Equation 9 separates the maximally mixed direction from traceless coordinates. Equations 10 and 11 describe the action and composition. The target deletes the associated translation using the trace divided by dimension and tests conditional positivity on the subspace orthogonal to the vectorized identity.",
+      "hypotheses": "In each dimension at least two, a real-time family of complex-linear maps is completely positive and trace preserving at nonnegative times, starts at the identity, is non-unital at every positive time, and has a completely positive trace-preserving intermediate map for its translation-free part at each ordered nonnegative pair.",
+      "reviewer": "site-review-OhIXkAxPAjiEjSt3QNbkBqyBDCppzf6BYF-z7uvwj84",
+      "scope": "The target formalizes the complete-positivity and all-positive-times reading of the original translation-based question. Issue 16599 and the pinned Blueprint specify the qubit conventions. The positivity-divisibility criterion and uniform asymptotic negativity are separate formulations.",
+      "source_statement": "In arXiv 2203.10625 version 2, Definition 1 and the question immediately following on page 4 single out the Bloch translation. The conjecture at the ends of Sections IV and V on page 11 states the finite-dimensional impossibility direction."
+    },
+    "dependencies": "The frozen proposition uses Mathlib and defines the channel and generator predicates directly. The separate refutation uses the fixed Trureturing declaration and the finite-dimensional Choi equivalence.",
+    "domains": "The dimension is a natural number at least two. Time and derivatives are real, the maps are complex-linear on square matrices, and each conditional Choi vector has a complex coordinate for every pair of matrix indices.",
+    "nonvacuity": "The fixed Blueprint gives a rotating qubit replacement-state evolution with all the admissibility properties and a negative conditional Choi direction at every positive time. The hypotheses are simultaneously realizable.",
+    "preparer": "site-publication-634b1df09072defc29c867bb6e27eac5efda1014",
+    "reviewer": "site-review-OhIXkAxPAjiEjSt3QNbkBqyBDCppzf6BYF-z7uvwj84",
+    "source_sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393",
+    "target_digest": "a00b1ae8c17b2f58c038878e6aee1de6479dd6c8e01484b7646040216f818e3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shrikant Utagi",
+      "Subhashish Banerjee",
+      "R. Srikanth"
+    ],
+    "locator": "arXiv:2203.10625v2, Section I, equations 9 through 11 and Definition 1 with the ensuing question, pages 3–4. Sections IV and V, conjecture, page 11.",
+    "path": "README.md",
+    "prior_credit": "Utagi, Banerjee and Srikanth posed the question and the finite-dimensional impossibility conjecture. Trureturing issue 16599 records the qubit conventions used here, and the pinned Trureturing Blueprint records the rotating replacement-state refutation.",
+    "revision": "634b1df09072defc29c867bb6e27eac5efda1014",
+    "sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393"
+  },
+  "source_digest": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393",
+  "sources": {
+    "README.md": {
+      "sha256": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n  let MatMap (d : ℕ) := Mat d →ₗ[ℂ] Mat d\n  let choi (d : ℕ) (A : MatMap d) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n    fun (i, a) (j, b) => A (Matrix.single a b 1) i j\n  let isCPTP (d : ℕ) (A : MatMap d) : Prop :=\n    (choi d A).PosSemidef ∧ ∀ X : Mat d, (A X).trace = X.trace\n  let unitalPart (d : ℕ) (Phi : ℝ → MatMap d) (t : ℝ) (X : Mat d) : Mat d :=\n    Phi t X - (X.trace / (d : ℂ)) • (Phi t 1 - 1)\n  let purelyNonunital (d : ℕ) (Phi : ℝ → MatMap d) : Prop :=\n    (∀ t : ℝ, 0 < t → Phi t 1 ≠ 1) ∧\n    ∀ s t : ℝ, 0 ≤ s → s ≤ t → ∃ V : MatMap d, isCPTP d V ∧\n      ∀ X : Mat d, V (unitalPart d Phi s X) = unitalPart d Phi t X\n  let condCP (d : ℕ) (L : MatMap d) : Prop :=\n    ∀ v : Fin d × Fin d → ℂ, Finset.univ.sum (fun i : Fin d => v (i, i)) = 0 →\n      0 ≤ (dotProduct (star v) (Matrix.mulVec (choi d L) v)).re\n  let isGeneratorAt (d : ℕ) (Phi : ℝ → MatMap d) (t : ℝ) (L : MatMap d) : Prop :=\n    ∀ (X : Mat d) (i j : Fin d), HasDerivAt (fun u : ℝ => Phi u X i j) (L (Phi t X) i j) t\n  let eternallyNonMarkovian (d : ℕ) (Phi : ℝ → MatMap d) : Prop :=\n    ∀ t : ℝ, 0 < t → ∃ L : MatMap d, isGeneratorAt d Phi t L ∧ ¬ condCP d L\n  ∀ d : ℕ, 2 ≤ d → ∀ Phi : ℝ → MatMap d,\n    (∀ t : ℝ, 0 ≤ t → isCPTP d (Phi t)) → (∀ X : Mat d, Phi 0 X = X) →\n    purelyNonunital d Phi → ¬ eternallyNonMarkovian d Phi\n",
+    "state": "preparing",
+    "target_digest": "a00b1ae8c17b2f58c038878e6aee1de6479dd6c8e01484b7646040216f818e3c"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. In dimension one complex linearity and trace preservation force the identity, contradicting positive-time non-unitality.",
+      "clause": "finite-dimensional-domain",
+      "conclusion": "The proposed impossibility applies to each admissible family in every covered dimension.",
+      "definitions": "The domain consists of square complex matrices on finite indices. The family values are complex-linear endomorphisms.",
+      "dependencies": "The matrix domain and complex-linear maps use Mathlib types indexed by the same finite set on rows and columns.",
+      "hypotheses": "The dimension bound precedes all assumptions on positivity, time zero, and the translation-free part.",
+      "nonvacuity": "The fixed Blueprint constructs an admissible family in dimension two, giving a concrete instance of the domain.",
+      "quantifiers": "Every natural dimension at least two is universally quantified, followed by every real-time family in that dimension.",
+      "scope_and_credit": "The finite-dimensional quantifier comes from the original authors in Section IV, page 11. The later upstream result refutes the qubit instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity satisfies both tests at zero. The Choi index order is consistent with acting on the first tensor factor in the source.",
+      "clause": "complete-positivity-and-trace-preservation",
+      "conclusion": "The conjunction expresses complete positivity and trace preservation in the full finite-dimensional matrix algebra.",
+      "definitions": "The output indices come first in the Choi row and column. The input indices determine the matrix unit passed to the channel.",
+      "dependencies": "The frozen target uses Mathlib positive semidefiniteness. Finite-dimensional Choi equivalence gives the bridge to the upstream channel predicate.",
+      "hypotheses": "The Choi matrix must be positive semidefinite and the input and output traces must agree.",
+      "nonvacuity": "The pinned qubit construction supplies valid channels at every nonnegative time and valid intermediate maps.",
+      "quantifiers": "The predicate checks every nonnegative-time map and each selected intermediate map, with trace preservation for every input matrix.",
+      "scope_and_credit": "Section I, equations 2 and 3, supply channel divisibility and Choi context. The output-first matrix-unit expression is an explicit coordinate convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero belongs to the channel hypothesis. The strict non-unitality and negativity tests start after zero.",
+      "clause": "initial-identity",
+      "conclusion": "The map at time zero is the identity endomorphism on the full algebra.",
+      "definitions": "The map evaluated at zero acts on an arbitrary matrix and the resulting matrix is compared to the input.",
+      "dependencies": "This is pointwise equality on the already specified matrix domain and uses no inverse map.",
+      "hypotheses": "The initial time equals zero and the map equation is an independent hypothesis of the conjecture.",
+      "nonvacuity": "The fixed qubit family starts at the identity and later becomes non-unital at every positive time.",
+      "quantifiers": "The identity condition is stated at the single initial time, universally over all matrix inputs.",
+      "scope_and_credit": "Section I, page 2, uses the evolution from the initial state. Blueprint Definition 1.8 records the full-matrix identity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction vanishes at time zero and on every traceless input. In dimension two the denominator agrees with the pinned qubit convention.",
+      "clause": "translation-free-part",
+      "conclusion": "This subtraction fixes the identity and removes the translation on trace-one matrices while retaining the traceless action.",
+      "definitions": "It subtracts the displacement of the identity multiplied by the input trace divided by the dimension.",
+      "dependencies": "The formula uses the ordinary matrix trace and complex scalar multiplication by the normalized trace.",
+      "hypotheses": "The dimension bound makes the denominator nonzero. The original maps preserve trace at the admissible times.",
+      "nonvacuity": "The pinned example has an isotropic depolarization for its translation-free part, giving an admissible instance of the split.",
+      "quantifiers": "The formula defines the translation-free part for each matrix input and each time.",
+      "scope_and_credit": "Equations 9 through 11 in Section I give the Bloch linear and translation split. Blueprint Definition 1.2 states its operator formula for qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from this strict inequality. The amount of translation can vanish in the limit toward zero.",
+      "clause": "positive-time-non-unitality",
+      "conclusion": "The condition guarantees that the translation is nonzero throughout the time interval tested for eternal negativity.",
+      "definitions": "Non-unitality is the inequality between the image of the identity and the identity matrix.",
+      "dependencies": "The inequality compares matrices in the same algebra, in which the numeral one denotes the identity.",
+      "hypotheses": "The family and dimension are fixed for this condition. The initial map is already required to be the identity.",
+      "nonvacuity": "The fixed rotating replacement-state construction satisfies this inequality at every positive time.",
+      "quantifiers": "Every strictly positive time is tested individually for non-unitality of the original map.",
+      "scope_and_credit": "Definition 1 attributes the phenomenon to translation. Section IV after equation 32 uses the identity test. The every-positive-time convention is explicit in Blueprint Definition 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity intermediate works at equal times. At a zero start, the earlier translation-free map is the identity, so the later one is itself a channel.",
+      "clause": "translation-free-divisibility",
+      "conclusion": "The composition gives precisely the later translation-free map and expresses its complete-positive divisibility.",
+      "definitions": "The intermediate is complex-linear on the same matrix algebra and is composed after the earlier translation-free map.",
+      "dependencies": "The intermediate uses the same Choi and trace predicate as the one-time channels and uses the previously defined translation-free maps.",
+      "hypotheses": "The earlier time is nonnegative and the later time is at least the earlier time. The chosen intermediate is completely positive and trace preserving.",
+      "nonvacuity": "The fixed result supplies an intermediate depolarizing channel for each time pair, including pairs with equal times.",
+      "quantifiers": "For each ordered nonnegative time pair there is a single intermediate map whose equality holds for every input matrix.",
+      "scope_and_credit": "Section I gives the time-order composition in equation 2 and the affine split in equation 11. Blueprint Definition 1.3 records the corresponding complete-positive convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence of a generator enters the forbidden property at strictly positive times. No uniqueness or invertibility condition is imposed.",
+      "clause": "time-local-generator",
+      "conclusion": "The entrywise equalities express the derivative of the family as the generator composed after the evolution.",
+      "definitions": "The generator is a complex-linear map. Each entry is differentiated with respect to real time while the input matrix is fixed.",
+      "dependencies": "Mathlib represents the derivative of the complex-valued entry with respect to the real time variable.",
+      "hypotheses": "The derivative is evaluated at the chosen time and the generator takes the already evolved input matrix.",
+      "nonvacuity": "The fixed rotating qubit family provides a time-local generator at every positive time satisfying this equality.",
+      "quantifiers": "For each tested time the same generator acts on every input, and the derivative equality holds at every matrix entry.",
+      "scope_and_credit": "The master equation following equation 1 on page 2 gives the order of composition. Blueprint Definition 1.4 fixes the entrywise implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector gives zero. Nonzero vectors with zero diagonal sum exist in every dimension covered by the target.",
+      "clause": "conditional-complete-positivity",
+      "conclusion": "Conditional complete positivity requires a nonnegative real part for each tested vector. Failure means a strictly negative real part for some vector.",
+      "definitions": "The diagonal sum condition expresses orthogonality to the vectorized identity. The scalar test uses the real part of the conjugate Choi quadratic form.",
+      "dependencies": "The Lean form uses the conjugate vector, matrix-vector multiplication and a dot product, then takes the real part.",
+      "hypotheses": "The map tested is the generator. Its Choi matrix follows the same output-first ordering used for the channels.",
+      "nonvacuity": "The pinned qubit result provides a negative conditional Choi direction at each positive time on the required subspace.",
+      "quantifiers": "Every complex vector indexed by two matrix indices with zero sum of diagonal coordinates is tested.",
+      "scope_and_credit": "Section I gives the Choi and canonical-rate setting. Blueprint Definition 1.5 specifies the finite-dimensional conditional Choi formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generator test starts strictly after zero. The negative direction may vary in time and the rate may approach zero from below.",
+      "clause": "eternal-impossibility",
+      "conclusion": "It says there is no admissible family showing generator failure at every positive time. A single admissible qubit family refutes it.",
+      "definitions": "At each positive time the forbidden condition combines generator correctness with failure of conditional complete positivity.",
+      "dependencies": "The target uses the already defined generator condition and conditional Choi test inside the positive-time property.",
+      "hypotheses": "The outer conjecture assumes CPTP evolution, the identity initial condition, and non-unitality with a divisible translation-free part.",
+      "nonvacuity": "The fixed qubit replacement-state family has every antecedent and satisfies the forbidden positive-time generator criterion.",
+      "quantifiers": "The impossibility negates the entire universal positive-time condition, with an existential generator inside the time quantifier.",
+      "scope_and_credit": "The question after Definition 1 and Sections IV and V give the original problem and conjectural direction. Blueprint Theorem 1.9 gives the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "661eab36abbcc69a4704a1e00c4c76dd151a924348a92f6752f0498206641197",
+  "repository": "lean4human/L4H-20261210-235842-4A5B-PurelyNonUnitalEternalNonMarkovianity",
+  "reviewer_operation": "site-review-OhIXkAxPAjiEjSt3QNbkBqyBDCppzf6BYF-z7uvwj84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 1 and its immediate question on page 4 ask whether the Bloch translation alone can give eternal non-unital non-Markovianity. The original authors state the finite-dimensional impossibility direction at the ends of Sections IV and V on page 11. Equations 2 and 9 through 11 give the pairwise composition and translation split. The frozen manuscript and Lean clauses account for the full matrix domain, complete positivity and trace preservation, initial identity, strictly positive-time non-unitality, removal of translation, divisibility of the resulting family, the real-time generator and conditional Choi test, and the outer impossibility of generator failure at every positive time. The fixed qubit registration spells out the infinitesimal complete-positivity convention. The GAD theorems and the separate question on ordinary non-unital eternal dynamics have different hypotheses or conclusions. The later rotating qubit counterexample refutes the finite-dimensional universal direction under these conventions and is separately credited in the prior-solution reference.",
+  "source_digest": "235c5d0d24acda865ff2d630d158f40e9ad07f7e5e9b9c656ddf4a5fae1ca393",
+  "target_id": "proposition"
+}
